@@ -1,7 +1,24 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git config *)"
+      "Bash(git config *)",
+      "Bash(npx vitest *)",
+      "Bash(node -e \"const m=require\\('@hono/node-server'\\);console.log\\(Object.keys\\(m\\)\\)\")",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(API_KEY=testkey PORT=3939 NODE_ENV=development npx tsx src/index.ts)",
+      "Bash(echo \"started pid $!\")",
+      "Bash(set -e)",
+      "Bash(curl -s http://localhost:3939/health)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" -X POST http://localhost:3939/mcp -H 'content-type: application/json' -d '{}')",
+      "Bash(curl -s -X POST http://localhost:3939/mcp -H 'authorization: Bearer testkey' -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"curl\",\"version\":\"1\"}}}')",
+      "Bash(curl -s -D - -X POST http://localhost:3939/mcp -H 'authorization: Bearer testkey' -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"curl\",\"version\":\"1\"}}}' --max-time 5)",
+      "Bash(kill 297642)",
+      "Bash(echo \"pid $!\")",
+      "Bash(curl -s -D /tmp/h.txt -X POST http://localhost:3939/mcp -H 'authorization: Bearer testkey' -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"curl\",\"version\":\"1\"}}}' -o /tmp/b.txt --max-time 5)",
+      "Bash(pkill -f \"tsx src/index.ts\")",
+      "Bash(fuser -k 3939/tcp)",
+      "Bash(API_KEY=testkey PORT=3940 NODE_ENV=development npx tsx src/index.ts)",
+      "Bash(curl -s http://localhost:3940/health)"
     ]
   }
 }
